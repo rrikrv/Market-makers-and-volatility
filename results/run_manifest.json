@@ -1,0 +1,56 @@
+{
+  "baseline_runs": 90,
+  "sensitivity_runs": 300,
+  "spread_robustness_runs": 300,
+  "total_runs": 690,
+  "replications_per_configuration": 30,
+  "steps_per_run": 1500,
+  "burn_in": 250,
+  "analysed_steps": 1250,
+  "baseline_seed_range": [
+    20260000,
+    20260029
+  ],
+  "sensitivity_seed_ranges": [
+    [
+      20300000,
+      20300029
+    ],
+    [
+      20301000,
+      20301029
+    ],
+    [
+      20302000,
+      20302029
+    ],
+    [
+      20303000,
+      20303029
+    ],
+    [
+      20304000,
+      20304029
+    ]
+  ],
+  "spread_robustness_coefficients": [
+    0.0,
+    0.0006,
+    0.0012,
+    0.0018,
+    0.0024
+  ],
+  "spread_robustness_seed_range": [
+    20260000,
+    20260029
+  ],
+  "figures": [
+    "01_empirical_sp500.png",
+    "02_representative_paths.png",
+    "03_baseline_distributions.png",
+    "04_sensitivity.png",
+    "05_stylized_facts.png",
+    "06_dealer_activity.png",
+    "07_spread_robustness.png"
+  ]
+}

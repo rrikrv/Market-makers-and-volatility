@@ -1,0 +1,92 @@
+baseline replication 1/30
+baseline replication 2/30
+baseline replication 3/30
+baseline replication 4/30
+baseline replication 5/30
+baseline replication 6/30
+baseline replication 7/30
+baseline replication 8/30
+baseline replication 9/30
+baseline replication 10/30
+baseline replication 11/30
+baseline replication 12/30
+baseline replication 13/30
+baseline replication 14/30
+baseline replication 15/30
+baseline replication 16/30
+baseline replication 17/30
+baseline replication 18/30
+baseline replication 19/30
+baseline replication 20/30
+baseline replication 21/30
+baseline replication 22/30
+baseline replication 23/30
+baseline replication 24/30
+baseline replication 25/30
+baseline replication 26/30
+baseline replication 27/30
+baseline replication 28/30
+baseline replication 29/30
+baseline replication 30/30
+sensitivity market-maker share 0.100
+sensitivity market-maker share 0.200
+sensitivity market-maker share 0.333
+sensitivity market-maker share 0.400
+sensitivity market-maker share 0.500
+spread robustness inventory coefficient 0.0000
+spread robustness inventory coefficient 0.0006
+spread robustness inventory coefficient 0.0012
+spread robustness inventory coefficient 0.0018
+spread robustness inventory coefficient 0.0024
+{
+  "alpha": 0.05,
+  "correction": "Holm across H1-H3",
+  "H1": {
+    "test": "Paired t-test",
+    "n_pairs": 30,
+    "shapiro_W": 0.9592454859304674,
+    "shapiro_p": 0.29628055463587666,
+    "statistic": 32.36105433711218,
+    "p_raw": 2.59802574013841e-24,
+    "p_holm": 5.19605148027682e-24,
+    "effect": "Mean paired difference in annualised realised volatility (Delta - No hedge)",
+    "mean": 0.01507967357667116,
+    "ci_low": 0.01412663307708139,
+    "ci_high": 0.01603271407626093,
+    "se": 0.0004659821469221275,
+    "n": 30,
+    "cohen_dz": 5.908293148362244,
+    "conclusion": "reject"
+  },
+  "H2": {
+    "test": "Wilcoxon signed-rank",
+    "n_pairs": 30,
+    "statistic": 0.0,
+    "p_raw": 1.862645149230957e-09,
+    "p_holm": 1.862645149230957e-09,
+    "effect": "Median paired difference in mean quoted spread, bps (Delta - No hedge)",
+    "median_difference": 13.86745170476927,
+    "ci_low": 13.491184937290141,
+    "ci_high": 14.441179190463465,
+    "rank_biserial": 1.0,
+    "difference_skewness": -0.8736561593060892,
+    "sign_test_positive": 30,
+    "sign_test_n": 30,
+    "sign_test_p_raw": 1.862645149230957e-09,
+    "sign_test_role": "Post-audit robustness check; primary preregistered Wilcoxon test retained",
+    "conclusion": "reject"
+  },
+  "H3": {
+    "test": "Spearman rank correlation",
+    "n_pairs": 150,
+    "statistic": 0.9656647491656132,
+    "p_raw": 1.5686129231097754e-88,
+    "p_holm": 4.7058387693293263e-88,
+    "effect": "Spearman rho: market-maker share versus paired volatility difference",
+    "rho": 0.9656647491656132,
+    "ci_low": 0.9548879853726928,
+    "ci_high": 0.9740314147888463,
+    "ci_method": "Post-audit stratified percentile bootstrap, 10,000 resamples within each of five share groups",
+    "conclusion": "reject"
+  }
+}

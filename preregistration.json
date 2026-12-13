@@ -1,0 +1,55 @@
+{
+  "preregistered_before_confirmatory_runs": "2026-12-12",
+  "research_question": "Does Black-Scholes Delta hedging by option market makers affect equity volatility and liquidity in an agent-based market?",
+  "design": {
+    "agents_baseline": 120,
+    "agent_types": ["fundamentalists", "momentum traders", "option market makers"],
+    "baseline_type_counts": [40, 40, 40],
+    "steps_per_run": 1500,
+    "burn_in_steps": 250,
+    "analysed_steps_per_run": 1250,
+    "independent_replications_per_configuration": 30,
+    "baseline_strategies": ["none", "delta", "leland"],
+    "confirmatory_comparison": "delta minus none",
+    "dealer_share_sensitivity": [0.10, 0.20, 0.3333333333, 0.40, 0.50],
+    "common_random_numbers": "Paired none/delta runs at a fixed dealer share use identical exogenous shocks. Different replication indices and sensitivity groups use distinct seeds.",
+    "alpha": 0.05,
+    "multiple_testing": "Holm correction across H1, H2 and H3",
+    "test_sidedness": "two-sided"
+  },
+  "hypotheses": {
+    "H1_principal_volatility": {
+      "quantity": "Annualised realised volatility: sample standard deviation of post-burn-in daily log returns multiplied by sqrt(252), computed separately in each replication.",
+      "comparison": "Delta hedging minus no stock hedge at baseline dealer share; market makers quote in both configurations.",
+      "direction": "positive",
+      "reason": "Writers of calls buy the underlying after price rises and sell after price falls when Delta hedging. With finite liquidity this positive-feedback order flow can amplify volatility (Frey and Stremme, 1997; Sircar and Papanicolaou, 1998; Anderegg et al., 2022).",
+      "H0": "The mean paired difference in annualised realised volatility is zero.",
+      "H1": "The mean paired difference is non-zero; a positive estimate supports the predicted destabilising effect.",
+      "test": "Paired t-test if Shapiro-Wilk does not reject normality of paired differences at 5%; otherwise Wilcoxon signed-rank. Report mean difference with 95% CI and Cohen's dz."
+    },
+    "H2_auxiliary_liquidity": {
+      "quantity": "Mean quoted relative bid-ask spread in basis points, averaged over post-burn-in steps within each replication. Quotes are symmetric around the inventory-skewed midpoint and respond to realised volatility and absolute market-maker inventory.",
+      "comparison": "Delta hedging minus no stock hedge at baseline dealer share.",
+      "direction": "positive (wider spread, hence lower liquidity)",
+      "reason": "Hedging creates additional inventory and order-flow risk for liquidity providers; when absorbing hedging demand is costly, liquidity can deteriorate (Gennotte and Leland, 1990; O'Donovan et al., 2023).",
+      "H0": "The distribution of paired spread differences is symmetric about zero.",
+      "H1": "The distribution is not symmetric about zero; a positive location shift supports the predicted liquidity deterioration.",
+      "test": "Wilcoxon signed-rank test. Report median paired difference with bootstrap 95% CI and matched-pairs rank-biserial correlation."
+    },
+    "H3_auxiliary_sensitivity": {
+      "quantity": "Replication-level paired difference in annualised realised volatility (Delta minus no stock hedge).",
+      "comparison": "Five dealer-share groups, 30 independent pairs per group.",
+      "direction": "positive monotone association between market-maker share and volatility difference",
+      "reason": "The feedback transformation is stronger when hedging demand constitutes a larger share of total demand (Frey and Stremme, 1997).",
+      "H0": "Spearman rank correlation between market-maker share and paired volatility difference is zero.",
+      "H1": "The correlation is non-zero; positive rho supports the predicted monotone strengthening.",
+      "test": "Spearman rank correlation across 150 independent replication-level pairs. Report rho and Fisher-z 95% CI. Sensitivity conclusions also use group means and paired 95% CIs at each of the five values."
+    }
+  },
+  "secondary_descriptive_comparisons": [
+    "Leland-adjusted Delta versus unadjusted Black-Scholes Delta",
+    "Amihud-style return per unit traded value, dealer turnover and spread execution cost",
+    "Volatility clustering and excess kurtosis relative to the S&P 500 sample"
+  ],
+  "note": "Secondary comparisons are descriptive and were not used to rewrite the three confirmatory hypotheses."
+}
